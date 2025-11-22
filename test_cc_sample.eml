@@ -1,0 +1,32 @@
+Subject: 测试邮件带抄送人 - Test Email with CC
+From: sender@example.com
+To: receiver@example.com
+Cc: cc_person@example.com, cc_manager@example.com
+Date: Thu, 21 Nov 2024 22:55:00 +0800
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>测试邮件（带抄送人）</title>
+</head>
+<body>
+    <h1>这是一封带抄送人的测试邮件</h1>
+    <p>这个邮件用于测试EML到PDF的转换功能，特别是抄送人(CC)字段的解析。</p>
+    <p><strong>功能特点：</strong></p>
+    <ul>
+        <li>支持HTML格式</li>
+        <li>保留邮件格式</li>
+        <li>支持抄送人(CC)解析</li>
+        <li>高质量PDF输出</li>
+    </ul>
+    <p><em>测试时间：2024年11月21日</em></p>
+    <hr>
+    <p>抄送人功能测试内容</p>
+    <div style="background-color: #f0f0f0; padding: 10px; border: 1px solid #ccc;">
+        这是一个测试抄送人(CC)功能的div块
+    </div>
+</body>
+</html>

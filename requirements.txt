@@ -1,0 +1,52 @@
+# 系统依赖要求
+
+## 操作系统要求
+- Linux: Ubuntu 18.04+, CentOS 7+, Debian 9+
+- macOS: 10.14+
+- Windows: Windows 10+
+
+## Node.js 环境
+- Node.js: 16.0.0+
+- npm: 7.0.0+
+
+## 系统依赖
+# Ubuntu/Debian
+sudo apt-get update
+sudo apt-get install -y \
+    wget \
+    gnupg \
+    ca-certificates \
+    libnss3-dev \
+    libatk-bridge2.0-dev \
+    libdrm2 \
+    libxcomposite1 \
+    libxdamage1 \
+    libxrandr2 \
+    libgbm1 \
+    libxss1 \
+    libasound2-dev
+
+# CentOS/RHEL
+sudo yum install -y \
+    wget \
+    pango.x86_64 \
+    libXcomposite.x86_64 \
+    libXcursor.x86_64 \
+    libXdamage.x86_64 \
+    libXext.x86_64 \
+    libXi.x86_64 \
+    libXtst.x86_64 \
+    cups-libs.x86_64 \
+    libXScrnSaver.x86_64 \
+    libXrandr.x86_64 \
+    GConf2.x86_64 \
+    alsa-lib.x86_64 \
+    atk.x86_64 \
+    gtk3.x86_64
+
+# macOS (使用 Homebrew)
+brew install nss
+
+## 浏览器要求
+- Chrome/Chromium: 90+ (用于Puppeteer)
+- 或安装系统Chrome浏览器

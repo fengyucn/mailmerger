@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试邮件解析</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; }
+        .file-item { margin: 10px 0; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+        .preview-btn, .delete-btn { margin: 5px; padding: 8px 15px; border: none; border-radius: 4px; cursor: pointer; }
+        .preview-btn { background: #4A90E2; color: white; }
+        .delete-btn { background: #dc3545; color: white; }
+        .status { margin: 10px 0; padding: 10px; background: #f0f0f0; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <h1>邮件解析测试页面</h1>
+
+    <div>
+        <input type="file" id="fileInput" multiple accept=".eml">
+        <button onclick="uploadAndParse()">上传并解析邮件</button>
+    </div>
+
+    <div class="status" id="status">等待选择文件...</div>
+
+    <div id="results"></div>
+
+    <script>
+        let emails = [];
+        let files = [];
+
+        async function uploadAndParse() {
+            const fileInput = document.getElementById('fileInput');
+            const status = document.getElementById('status');
+            const results = document.getElementById('results');
+
+            if (!fileInput.files || fileInput.files.length === 0) {
+                status.textContent = '请选择EML文件';
+                return;
+            }
+
+            status.textContent = '正在上传和解析...';
+            files = Array.from(fileInput.files);
+
+            const formData = new FormData();
+            files.forEach(file => {
+                if (file.name.toLowerCase().endsWith('.eml')) {
+                    formData.append('emlFiles', file);
+                }
+            });
+
+            try {
+                const response = await fetch('/api/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                console.log('API响应:', result);
+
+                if (result.success) {
+                    emails = result.emails;
+                    status.textContent = `✅ 成功解析 ${result.emails.length} 封邮件`;
+                    displayEmails();
+                } else {
+                    status.textContent = `❌ 解析失败: ${result.error}`;
+                }
+            } catch (error) {
+                console.error('上传错误:', error);
+                status.textContent = `❌ 上传失败: ${error.message}`;
+            }
+        }
+
+        function displayEmails() {
+            const results = document.getElementById('results');
+            results.innerHTML = '<h3>解析结果：</h3>';
+
+            emails.forEach((email, index) => {
+                const item = document.createElement('div');
+                item.className = 'file-item';
+                item.innerHTML = `
+                    <div><strong>文件:</strong> ${files[index]?.name || '未知'}</div>
+                    <div><strong>主题:</strong> ${email.subject || '无主题'}</div>
+                    <div><strong>发件人:</strong> ${email.from || '未知'}</div>
+                    <div><strong>日期:</strong> ${email.date || '未知'}</div>
+                    <div><strong>附件:</strong> ${email.attachmentCount || 0} 个</div>
+                    <div>
+                        <button class="preview-btn" onclick="previewEmail(${index})">预览</button>
+                        <button class="delete-btn" onclick="deleteEmail(${index})">删除</button>
+                    </div>
+                `;
+                results.appendChild(item);
+            });
+        }
+
+        function previewEmail(index) {
+            if (!emails[index]) {
+                alert('邮件数据不存在');
+                return;
+            }
+
+            const email = emails[index];
+            const content = `
+                主题: ${email.subject || '无主题'}
+                发件人: ${email.from || '未知'}
+                收件人: ${email.to || '未知'}
+                日期: ${email.date || '未知'}
+                附件: ${email.attachmentCount || 0} 个
+
+                正文内容:
+                ${email.html || email.text || '无内容'}
+            `;
+
+            alert('邮件预览:\n\n' + content);
+        }
+
+        function deleteEmail(index) {
+            if (!confirm('确定要删除这封邮件吗？')) return;
+
+            emails.splice(index, 1);
+            files.splice(index, 1);
+            displayEmails();
+
+            document.getElementById('status').textContent = `已删除邮件，当前剩余 ${emails.length} 封邮件`;
+        }
+    </script>
+</body>
+</html>
